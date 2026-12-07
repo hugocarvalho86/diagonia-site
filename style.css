@@ -1,0 +1,140 @@
+/* Diagonia — règles de design
+   Fond : une seule famille de gris violacés (celle du jeu).
+   Accent unique : le violet du bouton « Jouer » de l'appli, à plat, pour les actions principales.
+   Les 5 couleurs du jeu ne servent qu'aux pièces et à la barre de marque.
+   Rayons : 999 (boutons), 16 (cartes), 8 (petits éléments). Icônes : un seul jeu, trait 2 px. */
+:root{
+  --bg:#211d27; --bg2:#2c2733; --line:#3d3646; --txt:#f4efe8; --mut:#b9b2c4; --faint:#8a8296;
+  --acc:#b524ff; --acc-h:#9c12e3;
+  --r:#e8384f; --y:#ffc233; --g:#22b573; --b:#2f6fed; --p:#b524ff;
+  --w:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+img,svg{max-width:100%;height:auto}
+a{color:var(--txt);text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--txt)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:#14111a;padding:8px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:8px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.2;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:750}
+h3{font-size:20px}
+p{margin:0 0 1em}
+.lead{font-size:19px;color:var(--mut);max-width:38em}
+.note{font-size:15px;color:var(--faint)}
+
+/* en-tête */
+.top{background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo img{border-radius:8px}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:999px;font-size:16px}
+.top nav a:hover{color:var(--txt);background:var(--bg2)}
+.top nav a[aria-current]{color:var(--txt);background:var(--bg2)}
+.bar{display:flex;height:4px}.bar i{flex:1}
+.bar i:nth-child(1){background:var(--r)}.bar i:nth-child(2){background:var(--y)}.bar i:nth-child(3){background:var(--g)}.bar i:nth-child(4){background:var(--b)}.bar i:nth-child(5){background:var(--p)}
+
+/* mise en page */
+.sec{padding:56px 22px}
+.wrap.sec{padding-left:22px;padding-right:22px}
+.narrow{max-width:760px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:28px 0}
+.hero{padding:56px 0 40px}
+.art{display:flex;justify-content:center}
+.art svg{width:100%;max-width:340px}
+
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{color:var(--mut);margin:0}
+.card.big p{margin-bottom:20px}
+.card h2{font-size:22px}
+.i{width:22px;height:22px;flex:none}
+.i.big{width:30px;height:30px;color:var(--y);margin-bottom:12px}
+
+/* boutons */
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.stores.c{justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:17px;line-height:1.2;padding:12px 24px 12px 20px;border-radius:999px;min-height:56px}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.btn:hover{background:var(--acc-h)}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--txt)}
+.btn.alt:hover{border-color:var(--mut);background:var(--bg2)}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.more .i{width:18px;height:18px}
+
+/* figures */
+.fig{margin:22px 0;background:#14111a;border-radius:16px;padding:20px;text-align:center}
+.fig svg{display:block;margin:0 auto}
+.fig figcaption{color:var(--mut);font-size:15px;margin-top:12px}
+.fig.ok{box-shadow:inset 0 0 0 2px var(--g)}
+.fig.ko{box-shadow:inset 0 0 0 2px var(--r)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lab{fill:var(--mut);font:600 15px system-ui,sans-serif}
+
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shots figure{margin:0}
+.shots img{border-radius:16px;border:1px solid var(--line);display:block}
+.shots figcaption{color:var(--mut);font-size:15px;margin-top:8px;text-align:center}
+
+.video{max-width:300px;justify-self:center;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
+.video button{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}
+.video button img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.video button span{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:999px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#fff}
+.video button span .i{width:30px;height:30px;margin-left:4px}
+.video button:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+.video iframe{width:100%;height:100%;border:0;display:block}
+
+.cta{text-align:center;padding-top:24px}
+.cta p{color:var(--mut)}
+
+/* règles */
+.toc{background:var(--bg2);border-radius:16px;padding:16px 24px;margin:24px 0 8px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.toc li{padding:3px 0}
+.rule{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.rule h2{display:flex;align-items:center;gap:12px;font-size:24px}
+.rule h2 span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:16px;flex:none}
+.rule li{margin:6px 0}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.prose h2{margin-top:1.6em}
+.prose ul{padding-left:22px}
+
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style-position:outside}
+.faq details p{color:var(--mut);margin:0 0 16px}
+
+/* pied */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:36px 0 20px;font-size:15px;color:var(--mut)}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}
+.foot a{color:var(--mut);line-height:2}
+.foot strong{color:var(--txt)}
+.foot .copy{display:block;margin-top:24px;color:var(--faint);font-size:14px}
+
+@media (max-width:860px){
+  .two,.grid3,.grid2{grid-template-columns:1fr}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+  .hero{padding-top:32px}
+  .art{order:-1}.art svg{max-width:260px}
+}
+@media (max-width:520px){
+  .pair{grid-template-columns:1fr}
+  .toc ol{columns:1}
+  .btn{width:100%}
+  .sec{padding:40px 22px}
+}
+@media (prefers-reduced-motion:no-preference){a,.btn{transition:background .15s,border-color .15s,color .15s}}
+.pick{margin:28px 0 8px}
+a.card.link{text-decoration:none;display:block}
+a.card.link:hover{border-color:var(--mut)}
+a.card.link .more{margin-top:4px}
+.sub{margin-top:40px}
+.crumb{font-size:15px;color:var(--faint);margin-bottom:8px}
+.crumb a{color:var(--mut)}

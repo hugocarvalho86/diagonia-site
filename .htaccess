@@ -1,0 +1,10 @@
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.diagonia\.fr$ [NC]
+RewriteRule ^ https://diagonia.fr%{REQUEST_URI} [L,R=301]
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType text/css "access plus 1 week"
+</IfModule>
