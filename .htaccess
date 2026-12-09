@@ -1,8 +1,5 @@
 ErrorDocument 404 /404.html
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteRule ^ https://diagonia.fr%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.diagonia\.fr$ [NC]
 RewriteRule ^ https://diagonia.fr%{REQUEST_URI} [L,R=301]
 <IfModule mod_expires.c>

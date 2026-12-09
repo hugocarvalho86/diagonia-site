@@ -138,3 +138,5 @@ a.card.link .more{margin-top:4px}
 .sub{margin-top:40px}
 .crumb{font-size:15px;color:var(--faint);margin-bottom:8px}
 .crumb a{color:var(--mut)}
+
+.lang{display:flex;gap:2px;margin-left:auto}.lang a{text-decoration:none;color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 8px;border-radius:999px;min-width:36px;text-align:center}.lang a:hover{color:var(--txt);background:var(--bg2)}.lang a[aria-current]{color:var(--txt);background:var(--bg2)}@media(min-width:760px){.lang{margin-left:0}}
